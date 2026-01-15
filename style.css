@@ -1,0 +1,353 @@
+/* 
+  STYLE.CSS
+  File ini berisi semua styling untuk CV Pribadi.
+  Saya memisahkan bagian-bagian berdasarkan section di HTML.
+*/
+
+/* --- 1. GLOBAL STYLES & VARIABLES --- */
+:root {
+    --bg-color: #0f1014;
+    /* Latar belakang utama (sangat gelap) */
+    --text-color: #ffffff;
+    /* Warna teks utama (putih) */
+    --text-secondary: #a0a0a0;
+    /* Warna teks sekunder (abu-abu) */
+    --accent-color: #2e86de;
+    /* Warna aksen (biru) untuk skill bars dll */
+    --font-main: 'Arial', sans-serif;
+    /* Font utama */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: var(--font-main);
+    line-height: 1.6;
+}
+
+/* Container untuk membatasi lebar konten agar rapi di tengah */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: 0.3s;
+}
+
+ul {
+    list-style: none;
+}
+
+/* --- 2. HEADER / NAVBAR --- */
+.navbar {
+    padding: 20px 0;
+    position: fixed;
+    /* Navigasi tetap di atas saat scroll */
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    background: rgba(15, 16, 20, 0.9);
+    /* Sedikit transparan */
+    backdrop-filter: blur(5px);
+}
+
+.navbar .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.nav-links a {
+    margin-right: 25px;
+    font-size: 14px;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--text-color);
+}
+
+.contact-info {
+    font-size: 14px;
+    color: var(--text-color);
+}
+
+/* --- 3. HERO SECTION --- */
+.hero-section {
+    height: 100vh;
+    /* Tinggi memenuhi layar */
+    display: flex;
+    align-items: center;
+    background: linear-gradient(to right, rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.4)), url('https://images.unsplash.com/photo-1497215728101-856f4ea42174?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+    /* Placeholder image meja kerja */
+    background-size: cover;
+    background-position: center;
+    padding-top: 60px;
+    /* Kompensasi fixed navbar */
+}
+
+.hero-content h1 {
+    font-size: 64px;
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 10px;
+}
+
+.hero-content .subtitle {
+    font-size: 24px;
+    letter-spacing: 2px;
+    margin-bottom: 30px;
+    font-weight: 300;
+}
+
+.hero-buttons .btn {
+    display: inline-block;
+    padding: 10px 30px;
+    border: 1px solid var(--text-color);
+    border-radius: 25px;
+    margin-right: 15px;
+    font-size: 14px;
+    text-transform: uppercase;
+}
+
+.hero-buttons .btn:hover {
+    background: var(--text-color);
+    color: var(--bg-color);
+}
+
+.social-icons {
+    margin-top: 40px;
+}
+
+.social-icons a {
+    margin-right: 20px;
+    font-size: 18px;
+    color: var(--text-color);
+}
+
+/* --- 4. ABOUT SECTION --- */
+.about-section {
+    padding: 100px 0;
+    background-color: var(--bg-color);
+}
+
+.about-section .container {
+    display: flex;
+    flex-wrap: wrap;
+    /* Agar responsif di HP */
+}
+
+.about-text {
+    flex: 2;
+    /* Mengambil 2/3 lebar */
+    padding-right: 50px;
+}
+
+.about-image {
+    flex: 1;
+    /* Mengambil 1/3 lebar */
+}
+
+.about-text h2 {
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+
+.email-link {
+    color: var(--text-secondary);
+    margin-bottom: 30px;
+    font-size: 14px;
+}
+
+.description {
+    font-size: 16px;
+    line-height: 1.8;
+    color: #ccc;
+    margin-bottom: 40px;
+    max-width: 600px;
+}
+
+.location-info {
+    border-left: 2px solid var(--accent-color);
+    padding-left: 15px;
+    color: var(--text-secondary);
+}
+
+/* Placeholder Foto Profil (Hitam Putih Moody) */
+.image-placeholder {
+    width: 100%;
+    height: 400px;
+    background: url('profile.jpg');
+    /* Foto profil pengguna */
+    background-size: cover;
+    background-position: center;
+    filter: grayscale(100%) contrast(1.2);
+    /* Efek hitam putih seperti desain */
+}
+
+/* --- 5. RESUME SECTION (Skills & Experience) --- */
+.resume-section {
+    padding: 80px 0;
+    background-color: #16171b;
+    /* Sedikit lebih terang dari bg utama untuk pembeda */
+}
+
+.resume-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    /* 3 Kolom */
+    gap: 40px;
+}
+
+.resume-col h3 {
+    font-size: 16px;
+    margin-bottom: 25px;
+    text-transform: uppercase;
+    border-bottom: 1px solid #333;
+    padding-bottom: 10px;
+    display: inline-block;
+}
+
+/* Styling Skill Bar */
+.skill-item {
+    margin-bottom: 20px;
+}
+
+.skill-name {
+    font-size: 14px;
+    margin-bottom: 5px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.skill-bar {
+    height: 4px;
+    background: #333;
+    width: 100%;
+    position: relative;
+    border-radius: 2px;
+}
+
+.skill-level {
+    height: 100%;
+    background: #fff;
+    position: relative;
+}
+
+/* Titik di ujung progress bar */
+.skill-level::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: -3px;
+    width: 10px;
+    height: 10px;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    background: var(--bg-color);
+}
+
+/* Styling Timeline Experience */
+.timeline-item {
+    display: flex;
+    margin-bottom: 30px;
+}
+
+.year-badge {
+    background: var(--accent-color);
+    color: white;
+    font-size: 12px;
+    padding: 5px 10px;
+    border-radius: 50%;
+    height: 50px;
+    width: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    margin-right: 15px;
+    flex-shrink: 0;
+}
+
+.job-content h4 {
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+.job-content p {
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+.mt-4 {
+    margin-top: 2rem;
+}
+
+/* List simple */
+.simple-list li {
+    font-size: 14px;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+}
+
+/* Hobbies Icons */
+.hobbies-icons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.hobby {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+.hobby i {
+    font-size: 20px;
+    margin-bottom: 5px;
+    border: 1px solid #333;
+    padding: 10px;
+    border-radius: 50%;
+}
+
+/* --- 6. RESPONSIVE DESIGN (CSS untuk HP) --- */
+@media (max-width: 768px) {
+    .hero-content h1 {
+        font-size: 42px;
+    }
+
+    .about-section .container {
+        flex-direction: column;
+    }
+
+    .about-image {
+        margin-top: 20px;
+    }
+
+    .resume-grid {
+        grid-template-columns: 1fr;
+        /* Jadi 1 kolom di HP */
+        gap: 20px;
+    }
+
+    .navbar .container {
+        flex-direction: column;
+        gap: 10px;
+    }
+}
